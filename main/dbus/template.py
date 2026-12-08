@@ -1,5 +1,5 @@
 pkgname = "dbus"
-pkgver = "1.16.4"
+pkgver = "1.16.6"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -28,7 +28,7 @@ pkgdesc = "Message bus system"
 license = "GPL-2.0-or-later"
 url = "https://dbus.freedesktop.org"
 source = f"https://dbus.freedesktop.org/releases/dbus/dbus-{pkgver}.tar.xz"
-sha256 = "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac"
+sha256 = "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
 file_modes = {"usr/lib/dbus-daemon-launch-helper": ("root", "root", 0o4755)}
 hardening = ["vis", "!cfi"]
 options = ["etcfiles", "linkundefver"]
