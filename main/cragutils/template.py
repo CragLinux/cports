@@ -1,12 +1,12 @@
 pkgname = "cragutils"
 pkgver = "15.1.2"
-pkgrel = 4
+pkgrel = 5
 # Crag's hardened userland fork (cragutils) — since 2026-11-08 this
 # package builds CragLinux/cragutils, NOT upstream chimera-linux/chimerautils.
 # pkgver tracks the upstream chimerautils base the fork content matches
 # (the daily userland watch imports upstream changes into the fork);
 # bump pkgrel on every fork content update (i.e. every _commit change).
-_commit = "3c2236c503efadb74d385bba3ca0eb4bbffa00c8"
+_commit = "53e79dbe82fcb47ea5302c20584b2d0b4e03a9ea"
 build_style = "meson"
 configure_args = [
     "--libexecdir=/usr/lib/cragutils",
@@ -36,7 +36,7 @@ pkgdesc = "Crag Linux userland, hardened fork of chimerautils"
 license = "BSD-2-Clause"
 url = "https://github.com/CragLinux/cragutils"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "0419ed9b77817bd7a02c466698a17a2e79e4df403087ad40b83ab5c9c67eaad9"
+sha256 = "bf3a91f1e377ec5eb25c12d552733cb045db4751acd2ec7799edeea7ebcb0980"
 hardening = ["vis", "cfi"]
 # check disabled: the cragutils test suite runs in cragutils CI (meson
 # test + fuzz + differential), not inside the cbuild sandbox
