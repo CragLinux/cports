@@ -4,12 +4,17 @@
 # cannot run in the bldroot). pkgrel is bumped so the kerberos-free build
 # always supersedes any same-version openssh (stale index entries, Chimera
 # binary repo) and so cbuild does not skip the build as already-present.
+#
+# Default configs live in /usr/share/ssh (upstream 5385db391 layout,
+# builtins.patch + confd.patch); /etc/ssh keeps host keys, moduli
+# overrides and admin config. The shipped configs Include the /etc/ssh
+# drop-ins and the classic paths so admin overrides still work.
 pkgname = "openssh"
 pkgver = "10.6_p2"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
-    "--datadir=/usr/share/openssh",
+    "--datadir=/usr/share/ssh",
     "--sysconfdir=/etc/ssh",
     "--disable-wtmp",
     "--disable-utmp",
@@ -52,7 +57,7 @@ file_modes = {"usr/lib/ssh-keysign": ("root", "root", 0o4755)}
 # CFI: does not work; maybe make testsuite work first
 hardening = ["vis", "!cfi"]
 # portable openssh is not very portable
-options = ["etcfiles", "!check"]
+options = ["!check"]
 
 
 def init_configure(self):
@@ -60,6 +65,8 @@ def init_configure(self):
 
 
 def post_install(self):
+    self.rename("etc/ssh", "usr/share/ssh", relative=False)
+
     self.install_license("LICENCE")
 
     self.install_file(

@@ -1,0 +1,22 @@
+From: Crag Linux <crag@tierone.software>
+Subject: dh.c: include <unistd.h> for access()
+
+confd.patch makes dh.c call access() (moduli lookup), but dh.c does not
+include <unistd.h> and portable's includes.h does not pull it in, so a
+strict C99+ clang build fails with "call to undeclared function 'access'".
+---
+ dh.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/dh.c b/dh.c
+--- a/dh.c
++++ b/dh.c
+@@ -33,6 +33,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <limits.h>
++#include <unistd.h>
+ 
+ #include <openssl/bn.h>
+ #include <openssl/dh.h>
